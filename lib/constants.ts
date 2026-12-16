@@ -7,4 +7,4 @@
 export const SKU_ID = "100101099222224";
 export const GUILD_ID = "1117373291095662623";
 export const INVITE_KEY = "ffmkewQ4R7";
-export const VERSION = "v3.0.1";
+export const VERSION = "v1.0.0";
