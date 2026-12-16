@@ -4,8 +4,6 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { BASE_URL } from "./constants";
-
 export interface Badge {
     badge: string;
     tooltip: string;
@@ -70,17 +68,3 @@ export interface Decors {
     skuId: string;
     animated: boolean;
 }
-
-export const getEffects = async (): Promise<ProfileEffects[]> => fetch(BASE_URL + "/profile-effects").then(c => c.json());
-export const getBadges = async (): Promise<Record<string, Badge[]>> => fetch(BASE_URL + "/badges").then(c => c.json());
-
-export const getPresets = async (): Promise<Decors[]> => fetch(BASE_URL + "/decorations").then(c => c.json());
-
-export const getUsers = async (ids?: string[]): Promise<Record<string, Partial<UserProfile> | null>> => {
-    if (ids?.length === 0) return {};
-
-    const url = new URL(BASE_URL + "/users");
-    if (ids && ids.length !== 0) url.searchParams.set("ids", JSON.stringify(ids));
-
-    return await fetch(url).then(c => c.json());
-};
